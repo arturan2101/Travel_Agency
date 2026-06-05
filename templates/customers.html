@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Customers — Horizon Travel{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 class="page-title">Customers</h1>
+  <a href="{{ url_for('customer_create') }}" class="btn btn-primary">+ Register Customer</a>
+</div>
+
+<div class="table-wrap">
+  <div class="table-toolbar">
+    <form method="get" style="display:flex;gap:8px;align-items:center">
+      <input class="search-input" name="q" value="{{ query }}" placeholder="Search by name, email, phone…">
+      <button class="btn btn-ghost btn-sm" type="submit">Search</button>
+      {% if query %}<a href="{{ url_for('customers_list') }}" class="btn btn-ghost btn-sm">✕ Clear</a>{% endif %}
+    </form>
+    <span style="font-size:13px; color:var(--muted)">{{ customers|length }} record{{ 's' if customers|length != 1 }}</span>
+  </div>
+
+  {% if customers %}
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Passport</th>
+        <th>Registered</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in customers %}
+      <tr>
+        <td><a href="{{ url_for('customer_detail', customer_id=c.customer_id) }}" style="color:var(--text);text-decoration:none;font-weight:500">{{ c.full_name }}</a></td>
+        <td style="color:var(--muted)">{{ c.email }}</td>
+        <td style="color:var(--muted)">{{ c.phone }}</td>
+        <td style="color:var(--muted);font-size:12px">{{ c.passport_number }}</td>
+        <td style="color:var(--muted);font-size:12px">{{ c.created_at[:10] }}</td>
+        <td style="text-align:right">
+          <a href="{{ url_for('customer_edit', customer_id=c.customer_id) }}" class="btn btn-ghost btn-sm">Edit</a>
+          <form method="post" action="{{ url_for('customer_delete', customer_id=c.customer_id) }}" style="display:inline" onsubmit="return confirm('Delete this customer?')">
+            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">◉</div>
+    <p>No customers found{% if query %} for "{{ query }}"{% endif %}.</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

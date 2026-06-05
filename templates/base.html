@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Horizon Travel{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #0e0f11;
+      --surface:  #161719;
+      --border:   #2a2b2e;
+      --gold:     #c9a84c;
+      --gold-dim: #8a6f30;
+      --text:     #e8e4dc;
+      --muted:    #7a7670;
+      --success:  #4caf7d;
+      --error:    #cf6679;
+      --pending:  #c9a84c;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 230px;
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+    }
+    .sidebar-logo {
+      padding: 28px 24px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-logo span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      display: block;
+    }
+    .sidebar-logo small {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .nav-section {
+      padding: 20px 16px 8px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      border-radius: 6px;
+      margin: 2px 8px;
+      transition: all .15s;
+    }
+    .nav a:hover, .nav a.active {
+      background: rgba(201,168,76,.08);
+      color: var(--gold);
+    }
+    .nav a .icon { font-size: 16px; width: 20px; text-align: center; }
+
+    /* ── Main ── */
+    .main {
+      margin-left: 230px;
+      flex: 1;
+      padding: 36px 40px;
+      min-height: 100vh;
+    }
+    .page-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0e0f11;
+    }
+    .btn-primary:hover { background: #d4b55c; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold-dim); color: var(--text); }
+    .btn-danger {
+      background: transparent;
+      color: var(--error);
+      border: 1px solid transparent;
+    }
+    .btn-danger:hover { background: rgba(207,102,121,.1); }
+    .btn-sm { padding: 5px 12px; font-size: 12px; }
+    .btn-success {
+      background: transparent;
+      color: var(--success);
+      border: 1px solid transparent;
+    }
+    .btn-success:hover { background: rgba(76,175,125,.1); }
+
+    /* ── Stats grid ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    /* ── Table ── */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { border-bottom: 1px solid var(--border); }
+    th {
+      text-align: left;
+      padding: 12px 20px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    td {
+      padding: 13px 20px;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(42,43,46,.5);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(255,255,255,.02); }
+
+    /* ── Form ── */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px;
+      max-width: 600px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 7px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color .15s;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--gold-dim); }
+    textarea.form-control { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Search ── */
+    .search-input {
+      width: 280px;
+      padding: 8px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold-dim); }
+
+    /* ── Badge / status ── */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .badge-confirmed { background: rgba(76,175,125,.15); color: var(--success); }
+    .badge-pending   { background: rgba(201,168,76,.15);  color: var(--pending); }
+    .badge-cancelled { background: rgba(207,102,121,.15); color: var(--error); }
+    .badge-available { background: rgba(76,175,125,.15); color: var(--success); }
+    .badge-full      { background: rgba(207,102,121,.15); color: var(--error); }
+
+    /* ── Alerts ── */
+    .alert {
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      border-left: 3px solid;
+    }
+    .alert-success { background: rgba(76,175,125,.1);  border-color: var(--success); color: var(--success); }
+    .alert-error   { background: rgba(207,102,121,.1); border-color: var(--error);   color: var(--error); }
+
+    /* ── Filter tabs ── */
+    .filter-tabs { display: flex; gap: 6px; }
+    .filter-tab {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      transition: all .15s;
+    }
+    .filter-tab:hover, .filter-tab.active {
+      background: rgba(201,168,76,.1);
+      border-color: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    /* ── Empty state ── */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
+    .empty-state p { font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <span>Horizon</span>
+    <small>Travel Agency</small>
+  </div>
+  <div class="nav-section">Menu</div>
+  <div class="nav">
+    <a href="{{ url_for('dashboard') }}"     class="{{ 'active' if request.endpoint == 'dashboard' }}">
+      <span class="icon">◈</span> Dashboard
+    </a>
+    <a href="{{ url_for('customers_list') }}" class="{{ 'active' if 'customer' in request.endpoint }}">
+      <span class="icon">◉</span> Customers
+    </a>
+    <a href="{{ url_for('tours_list') }}"     class="{{ 'active' if 'tour' in request.endpoint }}">
+      <span class="icon">◍</span> Tours
+    </a>
+    <a href="{{ url_for('bookings_list') }}"  class="{{ 'active' if 'booking' in request.endpoint }}">
+      <span class="icon">◎</span> Bookings
+    </a>
+  </div>
+</nav>
+
+<main class="main">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

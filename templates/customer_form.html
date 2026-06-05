@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Customer — Horizon Travel{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 class="page-title">{{ action }} Customer</h1>
+  <a href="{{ url_for('customers_list') }}" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="form-card">
+  <form method="post">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <input class="form-control" name="first_name" required value="{{ customer.first_name if customer else '' }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <input class="form-control" name="last_name" required value="{{ customer.last_name if customer else '' }}">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-control" name="email" type="email" required value="{{ customer.email if customer else '' }}">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input class="form-control" name="phone" required value="{{ customer.phone if customer else '' }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Passport Number</label>
+        <input class="form-control" name="passport_number" required value="{{ customer.passport_number if customer else '' }}">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{{ action }} Customer</button>
+      <a href="{{ url_for('customers_list') }}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

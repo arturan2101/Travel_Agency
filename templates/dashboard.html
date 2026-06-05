@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Horizon Travel{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 class="page-title">Dashboard</h1>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Customers</div>
+    <div class="stat-value">{{ stats.total_customers }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Tours</div>
+    <div class="stat-value">{{ stats.total_tours }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Bookings</div>
+    <div class="stat-value">{{ stats.total_bookings }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Confirmed</div>
+    <div class="stat-value" style="color:var(--success)">{{ stats.confirmed }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Pending</div>
+    <div class="stat-value" style="color:var(--pending)">{{ stats.pending }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Revenue (€)</div>
+    <div class="stat-value">{{ "%.0f"|format(stats.revenue) }}</div>
+  </div>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:8px;">
+  <div class="table-wrap" style="padding:24px">
+    <div style="font-family:'Cormorant Garamond',serif; font-size:20px; margin-bottom:16px;">Quick Actions</div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <a href="{{ url_for('customer_create') }}" class="btn btn-ghost" style="justify-content:flex-start">
+        ◉ &nbsp; Register new customer
+      </a>
+      <a href="{{ url_for('tour_create') }}" class="btn btn-ghost" style="justify-content:flex-start">
+        ◍ &nbsp; Add new tour
+      </a>
+      <a href="{{ url_for('booking_create') }}" class="btn btn-primary" style="justify-content:flex-start">
+        ◎ &nbsp; Create booking
+      </a>
+    </div>
+  </div>
+  <div class="table-wrap" style="padding:24px">
+    <div style="font-family:'Cormorant Garamond',serif; font-size:20px; margin-bottom:16px;">Booking Status</div>
+    {% for label, count, cls in [
+      ('Confirmed', stats.confirmed, 'confirmed'),
+      ('Pending',   stats.pending,   'pending'),
+      ('Cancelled', stats.cancelled, 'cancelled')
+    ] %}
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+      <span style="font-size:14px; color:var(--muted)">{{ label }}</span>
+      <span class="badge badge-{{ cls }}">{{ count }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

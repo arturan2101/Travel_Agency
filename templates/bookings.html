@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Bookings — Horizon Travel{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 class="page-title">Bookings</h1>
+  <a href="{{ url_for('booking_create') }}" class="btn btn-primary">+ New Booking</a>
+</div>
+
+<div class="table-wrap">
+  <div class="table-toolbar">
+    <div class="filter-tabs">
+      <a href="{{ url_for('bookings_list') }}"                    class="filter-tab {{ 'active' if not status_filter }}">All</a>
+      <a href="{{ url_for('bookings_list', status='pending') }}"   class="filter-tab {{ 'active' if status_filter == 'pending' }}">Pending</a>
+      <a href="{{ url_for('bookings_list', status='confirmed') }}" class="filter-tab {{ 'active' if status_filter == 'confirmed' }}">Confirmed</a>
+      <a href="{{ url_for('bookings_list', status='cancelled') }}" class="filter-tab {{ 'active' if status_filter == 'cancelled' }}">Cancelled</a>
+    </div>
+    <span style="font-size:13px;color:var(--muted)">{{ bookings|length }} booking{{ 's' if bookings|length != 1 }}</span>
+  </div>
+
+  {% if bookings %}
+  <table>
+    <thead>
+      <tr>
+        <th>Customer</th>
+        <th>Tour</th>
+        <th>Destination</th>
+        <th>Departure</th>
+        <th>People</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Created</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in bookings %}
+      <tr>
+        <td>
+          {% if row.customer %}
+          <a href="{{ url_for('customer_detail', customer_id=row.customer.customer_id) }}"
+             style="color:var(--text);text-decoration:none;font-weight:500">
+            {{ row.customer.full_name }}
+          </a>
+          {% else %}
+          <span style="color:var(--muted)">Unknown</span>
+          {% endif %}
+        </td>
+        <td style="font-weight:500">{{ row.tour.title if row.tour else 'N/A' }}</td>
+        <td style="color:var(--muted)">{{ row.tour.destination if row.tour else '—' }}</td>
+        <td style="color:var(--muted);font-size:12px">{{ row.tour.departure_date if row.tour else '—' }}</td>
+        <td style="color:var(--muted)">{{ row.booking.num_people }}</td>
+        <td style="color:var(--gold)">€{{ "%.0f"|format(row.booking.total_price) }}</td>
+        <td><span class="badge badge-{{ row.booking.status }}">{{ row.booking.status }}</span></td>
+        <td style="color:var(--muted);font-size:12px">{{ row.booking.created_at[:10] }}</td>
+        <td style="text-align:right;white-space:nowrap">
+          {% if row.booking.status == 'pending' %}
+          <form method="post" action="{{ url_for('booking_confirm', booking_id=row.booking.booking_id) }}" style="display:inline">
+            <button class="btn btn-success btn-sm" type="submit">Confirm</button>
+          </form>
+          {% endif %}
+          {% if row.booking.status != 'cancelled' %}
+          <form method="post" action="{{ url_for('booking_cancel', booking_id=row.booking.booking_id) }}" style="display:inline"
+                onsubmit="return confirm('Cancel this booking?')">
+            <button class="btn btn-danger btn-sm" type="submit">Cancel</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">◎</div>
+    <p>No bookings found{% if status_filter %} with status "{{ status_filter }}"{% endif %}.</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

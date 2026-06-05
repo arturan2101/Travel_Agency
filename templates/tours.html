@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Tours — Horizon Travel{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 class="page-title">Tours</h1>
+  <a href="{{ url_for('tour_create') }}" class="btn btn-primary">+ Add Tour</a>
+</div>
+
+<div class="table-wrap">
+  <div class="table-toolbar">
+    <form method="get" style="display:flex;gap:8px;align-items:center">
+      <input class="search-input" name="q" value="{{ query }}" placeholder="Search by title or destination…">
+      <button class="btn btn-ghost btn-sm" type="submit">Search</button>
+      {% if query %}<a href="{{ url_for('tours_list') }}" class="btn btn-ghost btn-sm">✕ Clear</a>{% endif %}
+    </form>
+    <span style="font-size:13px;color:var(--muted)">{{ tours|length }} tour{{ 's' if tours|length != 1 }}</span>
+  </div>
+
+  {% if tours %}
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Destination</th><th>Departure</th><th>Duration</th><th>Price</th><th>Seats</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for t in tours %}
+      <tr>
+        <td style="font-weight:500">{{ t.title }}</td>
+        <td style="color:var(--muted)">{{ t.destination }}</td>
+        <td style="color:var(--muted);font-size:12px">{{ t.departure_date }}</td>
+        <td style="color:var(--muted)">{{ t.duration_days }}d</td>
+        <td style="color:var(--gold)">€{{ "%.0f"|format(t.price) }}</td>
+        <td style="color:var(--muted)">{{ t.booked_seats }}/{{ t.total_seats }}</td>
+        <td>
+          <span class="badge {{ 'badge-available' if t.is_available else 'badge-full' }}">
+            {{ 'Available' if t.is_available else 'Full' }}
+          </span>
+        </td>
+        <td style="text-align:right">
+          <a href="{{ url_for('tour_edit', tour_id=t.tour_id) }}" class="btn btn-ghost btn-sm">Edit</a>
+          <form method="post" action="{{ url_for('tour_delete', tour_id=t.tour_id) }}" style="display:inline" onsubmit="return confirm('Delete this tour?')">
+            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">◍</div>
+    <p>No tours found{% if query %} for "{{ query }}"{% endif %}.</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

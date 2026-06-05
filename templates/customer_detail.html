@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ customer.full_name }} — Horizon Travel{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 class="page-title">{{ customer.full_name }}</h1>
+  <div style="display:flex;gap:8px">
+    <a href="{{ url_for('customer_edit', customer_id=customer.customer_id) }}" class="btn btn-ghost">Edit</a>
+    <a href="{{ url_for('customers_list') }}" class="btn btn-ghost">← Back</a>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:300px 1fr;gap:24px">
+  <div class="form-card" style="height:fit-content">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:20px">Profile</div>
+    {% for label, value in [
+      ('Email',    customer.email),
+      ('Phone',    customer.phone),
+      ('Passport', customer.passport_number),
+      ('Member since', customer.created_at[:10])
+    ] %}
+    <div style="margin-bottom:14px">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px">{{ label }}</div>
+      <div style="font-size:14px">{{ value }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:20px">Bookings</span>
+      <a href="{{ url_for('booking_create') }}" class="btn btn-primary btn-sm">+ New Booking</a>
+    </div>
+    {% if bookings %}
+    <table>
+      <thead>
+        <tr><th>Tour</th><th>Destination</th><th>Departure</th><th>People</th><th>Total</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for row in bookings %}
+        <tr>
+          <td style="font-weight:500">{{ row.tour.title if row.tour else 'N/A' }}</td>
+          <td style="color:var(--muted)">{{ row.tour.destination if row.tour else '—' }}</td>
+          <td style="color:var(--muted);font-size:12px">{{ row.tour.departure_date if row.tour else '—' }}</td>
+          <td style="color:var(--muted)">{{ row.booking.num_people }}</td>
+          <td style="color:var(--gold)">€{{ "%.0f"|format(row.booking.total_price) }}</td>
+          <td><span class="badge badge-{{ row.booking.status }}">{{ row.booking.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><p>No bookings yet.</p></div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

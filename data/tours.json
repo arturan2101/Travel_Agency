@@ -1,0 +1,62 @@
+[
+  {
+    "tour_id": "c9b61cf9-9a7c-4987-bd49-4dad4843f845",
+    "title": "Greek Island Odyssey",
+    "destination": "Greece",
+    "description": "7 days exploring Santorini, Mykonos and Athens.",
+    "price": 1290.0,
+    "duration_days": 7,
+    "departure_date": "2025-07-15",
+    "total_seats": 20,
+    "booked_seats": 3,
+    "created_at": "2026-06-04T01:28:30.331418"
+  },
+  {
+    "tour_id": "375cf20b-5377-47d3-bf04-6504a49bbeb9",
+    "title": "Barcelona City Break",
+    "destination": "Spain",
+    "description": "5 days in Barcelona \u2014 Gaud\u00ed, tapas, and the beach.",
+    "price": 890.0,
+    "duration_days": 5,
+    "departure_date": "2025-08-01",
+    "total_seats": 15,
+    "booked_seats": 0,
+    "created_at": "2026-06-04T01:28:30.331424"
+  },
+  {
+    "tour_id": "1e241afb-708d-486e-88cd-7dc89d918843",
+    "title": "Northern Lights Hunt",
+    "destination": "Norway",
+    "description": "6 days chasing the aurora in Troms\u00f8 and the fjords.",
+    "price": 1750.0,
+    "duration_days": 6,
+    "departure_date": "2025-12-10",
+    "total_seats": 10,
+    "booked_seats": 7,
+    "created_at": "2026-06-04T01:28:30.331429"
+  },
+  {
+    "tour_id": "518c1e4b-a934-40eb-a60b-517aa4eaafc8",
+    "title": "Tuscany Wine & Culture",
+    "destination": "Italy",
+    "description": "8 days touring Florence, Siena and the Chianti wine region.",
+    "price": 1450.0,
+    "duration_days": 8,
+    "departure_date": "2025-09-20",
+    "total_seats": 18,
+    "booked_seats": 5,
+    "created_at": "2026-06-04T01:28:30.331435"
+  },
+  {
+    "tour_id": "798f2a8d-63ba-4c6d-9d0e-f2bec294df5b",
+    "title": "Prague & Vienna Duo",
+    "destination": "Czechia",
+    "description": "9 days exploring the historic capitals of Central Europe.",
+    "price": 1100.0,
+    "duration_days": 9,
+    "departure_date": "2025-10-05",
+    "total_seats": 25,
+    "booked_seats": 12,
+    "created_at": "2026-06-04T01:28:30.331440"
+  }
+]
